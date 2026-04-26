@@ -8,10 +8,8 @@ const api = axios.create({
   },
 });
 
-
 export interface FetchNotesResponse {
   notes: Note[];
-  total: number;
   totalPages: number;
 }
 
@@ -22,11 +20,18 @@ export const fetchNotes = async (page: number = 1, perPage: number = 12, search:
   return data;
 };
 
-export const createNote = async (title: string, content: string): Promise<Note> => {
-  const { data } = await api.post<Note>('/notes', { title, content });
+
+export const createNote = async (note: Omit<Note, 'id'>): Promise<Note> => {
+  const { data } = await api.post<Note>('/notes', {
+    title: note.title,
+    content: note.content,
+    tag: note.tag, 
+  });
   return data;
 };
 
-export const deleteNote = async (id: string): Promise<void> => {
-  await api.delete(`/notes/${id}`);
+
+export const deleteNote = async (id: string): Promise<Note> => {
+  const { data } = await api.delete<Note>(`/notes/${id}`);
+  return data;
 };

@@ -26,10 +26,9 @@ const App: React.FC = () => {
     placeholderData: keepPreviousData, 
   });
 
-  console.log("Data from server:", data);
+  const notes = data?.notes || [];
   const pageCount = data?.totalPages || 0;
 
-  console.log("Current pageCount:", pageCount);
   return (
     <div className={css.app}> 
       <header className={css.toolbar}>
@@ -55,7 +54,7 @@ const App: React.FC = () => {
       
       <main> 
         <NoteList 
-          notes={data?.notes || []} 
+          notes={notes}
           isUpdating={isPlaceholderData}
           isLoading={isLoading} 
           isError={isError} 
